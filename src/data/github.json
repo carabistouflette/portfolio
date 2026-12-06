@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "carabistouflette",
-  "updatedAt": "2026-12-05T19:16:27.372Z",
+  "updatedAt": "2026-12-06T01:01:29.308Z",
   "pullRequests": {
     "recent": [
       {
@@ -149,44 +149,9 @@
     }
   ],
   "calendar": {
-    "from": "2025-11-30",
-    "to": "2026-12-05",
+    "from": "2025-12-07",
+    "to": "2026-12-06",
     "days": [
-      {
-        "date": "2025-11-30",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-01",
-        "count": 6,
-        "level": 1
-      },
-      {
-        "date": "2025-12-02",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-03",
-        "count": 0,
-        "level": 0
-      },
-      {
-        "date": "2025-12-04",
-        "count": 41,
-        "level": 1
-      },
-      {
-        "date": "2025-12-05",
-        "count": 39,
-        "level": 1
-      },
-      {
-        "date": "2025-12-06",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-12-07",
         "count": 0,
@@ -2004,6 +1969,11 @@
       },
       {
         "date": "2026-12-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-06",
         "count": 0,
         "level": 0
       }
