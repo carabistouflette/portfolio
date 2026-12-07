@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "carabistouflette",
-  "updatedAt": "2026-12-06T17:54:26.848Z",
+  "updatedAt": "2026-12-07T00:16:03.234Z",
   "pullRequests": {
     "recent": [
       {
@@ -150,7 +150,7 @@
   ],
   "calendar": {
     "from": "2025-12-07",
-    "to": "2026-12-06",
+    "to": "2026-12-07",
     "days": [
       {
         "date": "2025-12-07",
@@ -1974,6 +1974,11 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0,
         "level": 0
       }
