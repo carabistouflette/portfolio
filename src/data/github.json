@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "carabistouflette",
-  "updatedAt": "2026-12-09T21:04:45.052Z",
+  "updatedAt": "2026-12-10T09:41:30.065Z",
   "pullRequests": {
     "recent": [
       {
@@ -75,23 +75,12 @@
     ],
     "open": [
       {
-        "repository": "hyprwm/Hyprland",
-        "number": 10799,
-        "title": "feat: implement comprehensive render batching system",
-        "url": "https://github.com/hyprwm/Hyprland/pull/10799",
-        "createdAt": "2025-06-20T12:54:02Z",
-        "updatedAt": "2026-12-07T16:57:14Z",
-        "mergedAt": null,
-        "state": "open",
-        "relationship": "external"
-      },
-      {
         "repository": "Steel-Foundation/SteelMC",
-        "number": 546,
-        "title": "feat: kick clients exceeding the outbound byte budget",
-        "url": "https://github.com/Steel-Foundation/SteelMC/pull/546",
-        "createdAt": "2026-08-28T23:26:37Z",
-        "updatedAt": "2026-11-29T19:55:53Z",
+        "number": 547,
+        "title": "feat: vanilla framing parity, read-path hardening, and malformed packet kicks",
+        "url": "https://github.com/Steel-Foundation/SteelMC/pull/547",
+        "createdAt": "2026-08-28T23:26:40Z",
+        "updatedAt": "2026-12-10T05:56:15Z",
         "mergedAt": null,
         "state": "open",
         "relationship": "external"
@@ -102,7 +91,18 @@
         "title": "perf: batch outbound writes with whole-buffer encryption and atomic bundles",
         "url": "https://github.com/Steel-Foundation/SteelMC/pull/545",
         "createdAt": "2026-08-28T23:24:41Z",
-        "updatedAt": "2026-11-29T19:49:51Z",
+        "updatedAt": "2026-12-10T05:56:14Z",
+        "mergedAt": null,
+        "state": "open",
+        "relationship": "external"
+      },
+      {
+        "repository": "Steel-Foundation/SteelMC",
+        "number": 546,
+        "title": "feat: kick clients exceeding the outbound byte budget",
+        "url": "https://github.com/Steel-Foundation/SteelMC/pull/546",
+        "createdAt": "2026-08-28T23:26:37Z",
+        "updatedAt": "2026-12-09T21:19:27Z",
         "mergedAt": null,
         "state": "open",
         "relationship": "external"
@@ -150,7 +150,7 @@
   ],
   "calendar": {
     "from": "2025-12-07",
-    "to": "2026-12-09",
+    "to": "2026-12-10",
     "days": [
       {
         "date": "2025-12-07",
@@ -1991,6 +1991,11 @@
         "date": "2026-12-09",
         "count": 2,
         "level": 1
+      },
+      {
+        "date": "2026-12-10",
+        "count": 0,
+        "level": 0
       }
     ]
   }
