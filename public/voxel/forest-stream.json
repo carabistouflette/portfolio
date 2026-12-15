@@ -1,0 +1,31 @@
+{
+  "nx": 160,
+  "ny": 160,
+  "nz": 120,
+  "quads": 62793,
+  "faces": 118532,
+  "texW": 1024,
+  "texH": 116,
+  "sun": [
+    -0.4210751140634961,
+    -0.3609215263401395,
+    0.8321246301730995
+  ],
+  "skyZenith": [
+    0.16,
+    0.26,
+    0.38
+  ],
+  "skyHorizon": [
+    0.54,
+    0.62,
+    0.68
+  ],
+  "center": [
+    80,
+    80,
+    44
+  ],
+  "model": "/voxel/forest-stream.bin",
+  "atlas": "/voxel/forest-stream-atlas.png"
+}

@@ -704,6 +704,7 @@
 
   .personal-photo-image {
     transform-origin: center;
+    transition: opacity 420ms ease;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -711,6 +712,195 @@
       transform: translate3d(0, var(--personal-photo-shift, 0px), 0) scale(1.14);
       will-change: transform;
     }
+  }
+
+  /* Interactive WebGL2 voxel diorama in Personal.astro */
+  .voxel-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: transparent;
+    transition: background-color 420ms ease;
+  }
+
+  .voxel-stage[data-voxel-state="ready"]:not(.is-photo-mode),
+  .voxel-stage.is-expanded {
+    background:
+      radial-gradient(
+        ellipse 68% 58% at 50% 42%,
+        rgb(157 199 223 / 0.14),
+        rgb(14 26 36 / 0.38) 52%,
+        #050506 88%
+      ),
+      #050506;
+  }
+
+  .voxel-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+    outline: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 480ms ease;
+  }
+
+  .voxel-canvas.is-dragging {
+    cursor: grabbing;
+  }
+
+  .voxel-stage[data-voxel-state="ready"]:not(.is-photo-mode) .voxel-canvas {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .voxel-diorama[data-voxel-state="ready"]:not(.is-photo-mode)
+    .personal-photo-image {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .voxel-stage[data-voxel-state="fallback"] .voxel-controls,
+  .voxel-stage[data-voxel-state="fallback"] .voxel-hint,
+  .voxel-stage[data-voxel-state="idle"] .voxel-controls,
+  .voxel-stage[data-voxel-state="idle"] .voxel-hint {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .voxel-controls {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: opacity 300ms ease;
+  }
+
+  .voxel-control-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0 0.65rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: rgb(5 5 8 / 0.72);
+    backdrop-filter: blur(8px);
+    color: rgb(230 236 242 / 0.85);
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      border-color 180ms ease,
+      color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .voxel-control-btn:hover,
+  .voxel-control-btn:focus-visible {
+    border-color: rgb(157 199 223 / 0.65);
+    color: #fff;
+    background: rgb(12 22 30 / 0.88);
+    outline: none;
+  }
+
+  .voxel-reset-btn {
+    display: none;
+    padding: 0 0.55rem;
+  }
+
+  .voxel-stage.is-expanded .voxel-reset-btn {
+    display: inline-flex;
+  }
+
+  .voxel-hint {
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.75rem;
+    z-index: 15;
+    pointer-events: none;
+    color: rgb(255 255 255 / 0.54);
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
+    transition: opacity 600ms ease;
+  }
+
+  .voxel-stage.is-photo-mode .voxel-hint {
+    opacity: 0;
+  }
+
+  .voxel-stage.has-interacted:not(.is-expanded) .voxel-hint {
+    opacity: 0;
+  }
+
+  .voxel-hint-expanded,
+  .voxel-hint-touch {
+    display: none;
+  }
+
+  .voxel-stage.is-expanded .voxel-hint-inline {
+    display: none;
+  }
+
+  .voxel-stage.is-expanded .voxel-hint-expanded {
+    display: inline;
+  }
+
+  @media (pointer: coarse) {
+    .voxel-hint-mouse {
+      display: none !important;
+    }
+    .voxel-hint-touch {
+      display: inline;
+    }
+  }
+
+  .voxel-stats {
+    position: absolute;
+    top: max(1rem, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none;
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: rgb(157 199 223 / 0.85);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.95);
+  }
+
+  .voxel-stage.is-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    width: 100%;
+    height: 100dvh;
+    overscroll-behavior: none;
+  }
+
+  .voxel-stage.is-expanded .voxel-controls {
+    top: max(1rem, env(safe-area-inset-top));
+    right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .voxel-stage.is-expanded .voxel-hint {
+    left: max(1.25rem, env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  html.voxel-modal-open,
+  html.voxel-modal-open body {
+    overflow: hidden;
   }
 
   .section-heading {
