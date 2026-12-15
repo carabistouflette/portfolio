@@ -185,8 +185,8 @@ void main() {
 
   // Subtle depth haze so distant trees recede softly in mountain mist
   float dist = length(uEyePos - vWorld);
-  float haze = smoothstep(140.0, 460.0, dist) * 0.26;
-  vec3 mistCol = vec3(0.11, 0.15, 0.19);
+  float haze = smoothstep(180.0, 520.0, dist) * 0.18;
+  vec3 mistCol = vec3(0.09, 0.14, 0.19);
   col = mix(col, mistCol, haze);
 
   o = vec4(col, 1.0);
@@ -229,7 +229,8 @@ void main() {
   float r = dot(c, c) * 4.0;
   if (r > 1.0) discard;
   float glow = pow(1.0 - r, 2.2);
-  o = vec4(vec3(0.62, 0.78, 0.88) * glow, glow * vAlpha);
+  float a = glow * vAlpha;
+  o = vec4(vec3(0.62, 0.78, 0.88) * a, a);
 }
 `;
 
@@ -360,9 +361,6 @@ onPageLoad((signal) => {
 
   const stage = root.querySelector<HTMLElement>("[data-voxel-stage]") ?? root;
   const canvas = stage.querySelector<HTMLCanvasElement>("[data-voxel-canvas]");
-  const toggleModeBtn = stage.querySelector<HTMLButtonElement>(
-    "[data-voxel-toggle-mode]",
-  );
   const expandBtn = stage.querySelector<HTMLButtonElement>(
     "[data-voxel-expand]",
   );
@@ -381,7 +379,6 @@ onPageLoad((signal) => {
   let initialized = false;
   let loading = false;
   let failed = false;
-  let photoMode = false;
   let isExpanded = false;
   let isVisible = false;
   let showStats = false;
@@ -489,16 +486,11 @@ onPageLoad((signal) => {
 
     if (expandBtn) {
       expandBtn.setAttribute("aria-pressed", String(isExpanded));
-      const labelExpand = expandBtn.dataset.labelExpand ?? "Expand";
+      const labelExpand = expandBtn.dataset.labelExpand ?? "Fullscreen";
       const labelClose = expandBtn.dataset.labelClose ?? "Close";
-      expandBtn.setAttribute(
-        "aria-label",
-        isExpanded ? labelClose : labelExpand,
-      );
-      const textSpan =
-        expandBtn.querySelector<HTMLElement>("[data-expand-text]");
-      if (textSpan)
-        textSpan.textContent = isExpanded ? labelClose : labelExpand;
+      const label = isExpanded ? labelClose : labelExpand;
+      expandBtn.setAttribute("aria-label", label);
+      expandBtn.setAttribute("title", label);
     }
 
     resizeCanvas();
@@ -511,24 +503,6 @@ onPageLoad((signal) => {
       if (statsEl) statsEl.hidden = true;
       targetDist = computeFitDistance();
       expandBtn?.focus({ preventScroll: true });
-    }
-    syncLoop();
-  };
-
-  const setPhotoMode = (next: boolean): void => {
-    photoMode = next;
-    root.classList.toggle("is-photo-mode", photoMode);
-    stage.classList.toggle("is-photo-mode", photoMode);
-    if (toggleModeBtn) {
-      toggleModeBtn.setAttribute("aria-pressed", String(photoMode));
-      const labelPhoto = toggleModeBtn.dataset.labelPhoto ?? "Photo";
-      const labelVoxel = toggleModeBtn.dataset.labelVoxel ?? "3D";
-      const textSpan =
-        toggleModeBtn.querySelector<HTMLElement>("[data-mode-text]");
-      if (textSpan) textSpan.textContent = photoMode ? labelVoxel : labelPhoto;
-    }
-    if (!photoMode && !initialized && !loading && !failed) {
-      void initWebGL();
     }
     syncLoop();
   };
@@ -704,8 +678,7 @@ onPageLoad((signal) => {
 
   const renderFrame = (nowMs: number): void => {
     rafId = 0;
-    if (signal.aborted || !gl || !sceneMeta || !initialized || photoMode)
-      return;
+    if (signal.aborted || !gl || !sceneMeta || !initialized) return;
     if (!isVisible && !isExpanded) return;
 
     const dt =
@@ -816,7 +789,7 @@ onPageLoad((signal) => {
     // 2. Floating forest wisps / mist motes pass
     if (!reducedMotion.matches && particleProg && particleVao) {
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       gl.depthMask(false);
       gl.useProgram(particleProg);
       gl.bindVertexArray(particleVao);
@@ -836,7 +809,7 @@ onPageLoad((signal) => {
   };
 
   const syncLoop = (): void => {
-    const shouldRun = initialized && !photoMode && (isVisible || isExpanded);
+    const shouldRun = initialized && (isVisible || isExpanded);
     if (shouldRun && !rafId) {
       lastFrameMs = 0;
       rafId = requestAnimationFrame(renderFrame);
@@ -850,7 +823,6 @@ onPageLoad((signal) => {
   canvas.addEventListener(
     "pointerdown",
     (e: PointerEvent) => {
-      if (photoMode) return;
       canvas.setPointerCapture(e.pointerId);
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       hasInteracted = true;
@@ -874,8 +846,6 @@ onPageLoad((signal) => {
   canvas.addEventListener(
     "pointermove",
     (e: PointerEvent) => {
-      if (photoMode) return;
-
       // Update subtle hover-lean when not dragging
       if (activePointers.size === 0 && !reducedMotion.matches) {
         const rect = canvas.getBoundingClientRect();
@@ -960,7 +930,7 @@ onPageLoad((signal) => {
   canvas.addEventListener(
     "wheel",
     (e: WheelEvent) => {
-      if (!isExpanded || photoMode) return;
+      if (!isExpanded) return;
       e.preventDefault();
       hasInteracted = true;
       const factor = Math.exp(e.deltaY * 0.0012);
@@ -974,7 +944,6 @@ onPageLoad((signal) => {
   canvas.addEventListener(
     "dblclick",
     () => {
-      if (photoMode) return;
       hasInteracted = true;
       if (targetDist < 190) {
         resetCamera();
@@ -1042,19 +1011,9 @@ onPageLoad((signal) => {
   );
 
   // UI buttons
-  toggleModeBtn?.addEventListener(
-    "click",
-    () => {
-      if (isExpanded) setExpanded(false);
-      setPhotoMode(!photoMode);
-    },
-    { signal },
-  );
-
   expandBtn?.addEventListener(
     "click",
     () => {
-      if (photoMode) setPhotoMode(false);
       setExpanded(!isExpanded);
     },
     { signal },
@@ -1077,13 +1036,7 @@ onPageLoad((signal) => {
             if (signal.aborted) return;
             for (const entry of entries) {
               isVisible = entry.isIntersecting;
-              if (
-                isVisible &&
-                !initialized &&
-                !loading &&
-                !failed &&
-                !photoMode
-              ) {
+              if (isVisible && !initialized && !loading && !failed) {
                 void initWebGL();
               }
               syncLoop();

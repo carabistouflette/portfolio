@@ -702,9 +702,12 @@
     padding-top: 0;
   }
 
+  .personal-photo-frame {
+    transition: opacity 420ms ease;
+  }
+
   .personal-photo-image {
     transform-origin: center;
-    transition: opacity 420ms ease;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -718,21 +721,7 @@
   .voxel-stage {
     position: absolute;
     inset: 0;
-    overflow: hidden;
     background: transparent;
-    transition: background-color 420ms ease;
-  }
-
-  .voxel-stage[data-voxel-state="ready"]:not(.is-photo-mode),
-  .voxel-stage.is-expanded {
-    background:
-      radial-gradient(
-        ellipse 68% 58% at 50% 42%,
-        rgb(157 199 223 / 0.14),
-        rgb(14 26 36 / 0.38) 52%,
-        #050506 88%
-      ),
-      #050506;
   }
 
   .voxel-canvas {
@@ -753,13 +742,12 @@
     cursor: grabbing;
   }
 
-  .voxel-stage[data-voxel-state="ready"]:not(.is-photo-mode) .voxel-canvas {
+  .voxel-stage[data-voxel-state="ready"] .voxel-canvas {
     opacity: 1;
     pointer-events: auto;
   }
 
-  .voxel-diorama[data-voxel-state="ready"]:not(.is-photo-mode)
-    .personal-photo-image {
+  .voxel-diorama[data-voxel-state="ready"] .personal-photo-frame {
     opacity: 0;
     pointer-events: none;
   }
@@ -774,29 +762,35 @@
 
   .voxel-controls {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
     z-index: 20;
     display: flex;
     align-items: center;
-    gap: 0.375rem;
-    transition: opacity 300ms ease;
+    gap: 0.45rem;
+    opacity: 0.68;
+    transition: opacity 240ms ease;
+  }
+
+  .voxel-stage:hover .voxel-controls,
+  .voxel-stage:focus-within .voxel-controls,
+  .voxel-stage.is-expanded .voxel-controls {
+    opacity: 1;
   }
 
   .voxel-control-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2rem;
-    padding: 0 0.65rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
     border-radius: 9999px;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    background: rgb(5 5 8 / 0.72);
+    border: 1px solid rgb(157 199 223 / 0.18);
+    background: rgb(5 13 20 / 0.42);
     backdrop-filter: blur(8px);
     color: rgb(230 236 242 / 0.85);
-    font-size: 0.72rem;
-    letter-spacing: 0.03em;
-    line-height: 1;
     cursor: pointer;
     transition:
       border-color 180ms ease,
@@ -808,13 +802,21 @@
   .voxel-control-btn:focus-visible {
     border-color: rgb(157 199 223 / 0.65);
     color: #fff;
-    background: rgb(12 22 30 / 0.88);
+    background: rgb(12 28 40 / 0.82);
     outline: none;
   }
 
+  .voxel-icon-close,
   .voxel-reset-btn {
     display: none;
-    padding: 0 0.55rem;
+  }
+
+  .voxel-stage.is-expanded .voxel-icon-expand {
+    display: none;
+  }
+
+  .voxel-stage.is-expanded .voxel-icon-close {
+    display: block;
   }
 
   .voxel-stage.is-expanded .voxel-reset-btn {
@@ -823,20 +825,17 @@
 
   .voxel-hint {
     position: absolute;
-    left: 0.85rem;
-    right: 0.85rem;
-    bottom: 0.75rem;
+    left: 3.25rem;
+    right: 3.25rem;
+    bottom: 0.85rem;
     z-index: 15;
     pointer-events: none;
-    color: rgb(255 255 255 / 0.54);
+    text-align: center;
+    color: rgb(225 236 245 / 0.52);
     font-size: 0.72rem;
     letter-spacing: 0.02em;
-    text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.85);
     transition: opacity 600ms ease;
-  }
-
-  .voxel-stage.is-photo-mode .voxel-hint {
-    opacity: 0;
   }
 
   .voxel-stage.has-interacted:not(.is-expanded) .voxel-hint {
@@ -885,17 +884,27 @@
     z-index: 90;
     width: 100%;
     height: 100dvh;
+    overflow: hidden;
     overscroll-behavior: none;
+    background: radial-gradient(
+      ellipse at 50% 44%,
+      rgb(14 34 50 / 0.9) 0%,
+      rgb(5 12 20 / 0.95) 54%,
+      rgb(2 6 10 / 0.98) 100%
+    );
+    backdrop-filter: blur(18px);
   }
 
   .voxel-stage.is-expanded .voxel-controls {
-    top: max(1rem, env(safe-area-inset-top));
     right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   .voxel-stage.is-expanded .voxel-hint {
     left: max(1.25rem, env(safe-area-inset-left));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    right: 6.5rem;
+    bottom: max(1.35rem, env(safe-area-inset-bottom));
+    text-align: left;
   }
 
   html.voxel-modal-open,
