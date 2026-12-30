@@ -4,7 +4,7 @@ interface Props {
   content: PortfolioContent["personal"];
   locale: Locale;
 }
-const { content, locale } = Astro.props;
+const { content } = Astro.props;
 // Match the shell/gutters in global.css, the grid gaps below, and the photo
 // border. Reserve the full 1.14 parallax scale rather than only the layout box.
 const photoSizes = [
@@ -13,31 +13,6 @@ const photoSizes = [
   "(min-width: 48rem) calc(((100vw - 9rem) / 2 - 2px) * 1.14)",
   "calc((100vw - 3rem - 2px) * 1.14)",
 ].join(", ");
-
-const ui =
-  locale === "fr"
-    ? {
-        canvasLabel:
-          "Diorama voxel 3D interactif d’un torrent de montagne en forêt de conifères, orientable à la souris",
-        inlineHint: "glisser pour pivoter · double-clic pour zoomer",
-        expandedHint:
-          "glisser pour pivoter · molette pour zoomer · clic droit ou ZQSD/WASD · R pour réinitialiser · I pour les stats",
-        touchHint: "glisser pour pivoter · pincer pour zoomer",
-        expandLabel: "Plein écran",
-        closeLabel: "Fermer",
-        resetLabel: "Réinitialiser la vue",
-      }
-    : {
-        canvasLabel:
-          "Interactive 3D voxel diorama of a misty mountain conifer stream, orbitable",
-        inlineHint: "drag to orbit · double-click to focus",
-        expandedHint:
-          "drag to orbit · scroll to zoom · right-drag or WASD · R to reset · I for stats",
-        touchHint: "drag to orbit · pinch to zoom",
-        expandLabel: "Fullscreen",
-        closeLabel: "Close",
-        resetLabel: "Reset view",
-      };
 ---
 
 <section
@@ -48,113 +23,19 @@ const ui =
   <div class="grid items-center gap-12 border-t border-rule/60 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 lg:gap-24">
     <figure
       data-parallax-photo
-      data-voxel-diorama
-      data-voxel-state="idle"
-      class="personal-photo voxel-diorama relative m-0 min-w-0"
+      class="personal-photo m-0 min-w-0 overflow-hidden rounded-sm border border-rule/40 bg-ink"
     >
-      <div class="personal-photo-frame overflow-hidden rounded-sm border border-rule/40 bg-ink">
-        <img
-          src="/images/forest-stream-1180.webp"
-          srcset="/images/forest-stream-590.webp 590w, /images/forest-stream-885.webp 885w, /images/forest-stream-1180.webp 1180w"
-          sizes={photoSizes}
-          width="1180"
-          height="1568"
-          alt={content.photoAlt}
-          loading="lazy"
-          decoding="async"
-          class="personal-photo-image block h-auto w-full"
-        />
-      </div>
-      <div data-voxel-stage data-voxel-state="idle" class="voxel-stage">
-        <canvas
-          data-voxel-canvas
-          class="voxel-canvas"
-          tabindex="0"
-          aria-label={ui.canvasLabel}
-        ></canvas>
-        <div
-          data-voxel-stats
-          class="voxel-stats"
-          hidden
-          aria-live="polite"
-        ></div>
-        <div class="voxel-controls">
-          <button
-            type="button"
-            class="voxel-control-btn voxel-reset-btn"
-            data-voxel-reset
-            aria-label={ui.resetLabel}
-            title={ui.resetLabel}
-          >
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3 8a5 5 0 1 0 1.4-3.5L3 6"></path>
-              <path d="M3 2.5V6h3.5"></path>
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="voxel-control-btn"
-            data-voxel-expand
-            data-label-expand={ui.expandLabel}
-            data-label-close={ui.closeLabel}
-            aria-pressed="false"
-            aria-label={ui.expandLabel}
-            title={ui.expandLabel}
-          >
-            <svg
-              class="voxel-icon-expand"
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M9.5 2.5h4v4"></path>
-              <path d="M13.5 2.5L8.75 7.25"></path>
-              <path d="M6.5 13.5h-4v-4"></path>
-              <path d="M2.5 13.5L7.25 8.75"></path>
-            </svg>
-            <svg
-              class="voxel-icon-close"
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M3.5 3.5l9 9"></path>
-              <path d="M12.5 3.5l-9 9"></path>
-            </svg>
-          </button>
-        </div>
-        <div class="voxel-hint" aria-hidden="true">
-          <span class="voxel-hint-mouse voxel-hint-inline">
-            {ui.inlineHint}
-          </span>
-          <span class="voxel-hint-mouse voxel-hint-expanded">
-            {ui.expandedHint}
-          </span>
-          <span class="voxel-hint-touch">{ui.touchHint}</span>
-        </div>
-      </div>
+      <img
+        src="/images/forest-stream-1180.webp"
+        srcset="/images/forest-stream-590.webp 590w, /images/forest-stream-885.webp 885w, /images/forest-stream-1180.webp 1180w"
+        sizes={photoSizes}
+        width="1180"
+        height="1568"
+        alt={content.photoAlt}
+        loading="lazy"
+        decoding="async"
+        class="personal-photo-image block h-auto w-full"
+      />
     </figure>
     <div class="min-w-0">
       <header>
@@ -176,7 +57,3 @@ const ui =
     </div>
   </div>
 </section>
-
-<script>
-  import "../scripts/voxel-diorama";
-</script>
